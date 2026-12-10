@@ -1,0 +1,14 @@
+services:
+  animeid-official-api:
+    build: .
+    container_name: animeid-official-api
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8086:8086"
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.25"
